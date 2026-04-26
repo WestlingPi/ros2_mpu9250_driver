@@ -36,9 +36,9 @@ MPU9250Driver::MPU9250Driver() : Node("mpu9250publisher")
   mpu9250_->printOffsets();
   // Create publisher
   publisher_ = this->create_publisher<sensor_msgs::msg::Imu>("imu", 10);
-  std::chrono::duration<int64_t, std::milli> frequency =
-      1000ms / this->get_parameter("gyro_range").as_int();
-  timer_ = this->create_wall_timer(frequency, std::bind(&MPU9250Driver::handleInput, this));
+  std::chrono::duration<int64_t, std::milli> period =
+      1000ms / this->get_parameter("frequency").as_int();
+  timer_ = this->create_wall_timer(period, std::bind(&MPU9250Driver::handleInput, this));
 }
 
 void MPU9250Driver::handleInput()

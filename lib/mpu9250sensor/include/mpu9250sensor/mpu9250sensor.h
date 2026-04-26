@@ -1,6 +1,8 @@
 #ifndef MPU9250SENSOR_H
 #define MPU9250SENSOR_H
 
+#include <array>
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <unordered_map>
